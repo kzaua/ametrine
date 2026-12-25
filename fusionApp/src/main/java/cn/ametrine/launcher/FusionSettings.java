@@ -1,4 +1,4 @@
-package cn.starripple.launcher;
+package cn.ametrine.launcher;
 
 import android.content.Context;
 import android.content.SharedPreferences;

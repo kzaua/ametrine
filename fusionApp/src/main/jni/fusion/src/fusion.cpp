@@ -14,7 +14,7 @@
 #include <utilities/java.h>
 #include <dlfcn.h>
 
-#define TAG "StarRipple"
+#define TAG "Ametrine"
 
 namespace fs = std::filesystem;
 

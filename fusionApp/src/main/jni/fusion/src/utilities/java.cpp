@@ -120,7 +120,7 @@ extern "C" void init_java(JavaVM *vm) {
     JNIEnv *env = getJNIEnv();
 
     {
-        jclass jniBridgeClass = find_class_in_app_classloader(env, "cn/starripple/launcher/tools/JniBridge");
+        jclass jniBridgeClass = find_class_in_app_classloader(env, "cn/ametrine/launcher/tools/JniBridge");
         if (!jniBridgeClass)
         {
             log(LogLevel::ERROR, TAG, "Failed to find JniBridge class!");

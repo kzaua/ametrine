@@ -1,4 +1,4 @@
-package cn.starripple.launcher.tools
+package cn.ametrine.launcher.tools
 
 import android.os.Parcelable
 import kotlinx.parcelize.Parcelize

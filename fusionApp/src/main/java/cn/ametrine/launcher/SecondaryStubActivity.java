@@ -1,3 +1,3 @@
-package cn.starripple.launcher;
+package cn.ametrine.launcher;
 
 public final class SecondaryStubActivity extends StubActivity {}

@@ -1,4 +1,4 @@
-package cn.starripple.launcher;
+package cn.ametrine.launcher;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -16,10 +16,10 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.List;
 
-import cn.starripple.launcher.tools.ModCatalog;
-import cn.starripple.launcher.tools.ModInfo;
-import cn.starripple.launcher.tools.ModManager;
-import cn.starripple.launcher.tools.Utilities;
+import cn.ametrine.launcher.tools.ModCatalog;
+import cn.ametrine.launcher.tools.ModInfo;
+import cn.ametrine.launcher.tools.ModManager;
+import cn.ametrine.launcher.tools.Utilities;
 
 /** 模组商店：列出可用模组，一键下载并安装到对应游戏的 BepInEx/plugins。 */
 public class ModStoreActivity extends AppCompatActivity {

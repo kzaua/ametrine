@@ -1,4 +1,4 @@
-package cn.starripple.launcher.tools;
+package cn.ametrine.launcher.tools;
 
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
@@ -25,10 +25,10 @@ import java.util.zip.ZipFile;
 import java.util.zip.ZipInputStream;
 
 public class Utilities {
-    private static final String TAG = "StarRipple";
+    private static final String TAG = "Ametrine";
 
     public static File getExternalFusionCoreDirectory(@Nullable String targetPackage, @Nullable String Folder) {
-        File fusionStorage = new File(Environment.getExternalStorageDirectory(), "StarRipple");
+        File fusionStorage = new File(Environment.getExternalStorageDirectory(), "Ametrine");
         if (targetPackage != null) {
             fusionStorage = new File(fusionStorage, targetPackage);
         }

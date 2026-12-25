@@ -1,4 +1,4 @@
-package cn.starripple.launcher.hooks;
+package cn.ametrine.launcher.hooks;
 
 import android.app.Activity;
 import android.app.Instrumentation;
@@ -25,9 +25,9 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import dalvik.system.PathClassLoader;
-import cn.starripple.launcher.tools.NativeLibraryManager;
-import cn.starripple.launcher.R;
-import cn.starripple.launcher.tools.CustomContextWrapper;
+import cn.ametrine.launcher.tools.NativeLibraryManager;
+import cn.ametrine.launcher.R;
+import cn.ametrine.launcher.tools.CustomContextWrapper;
 
 public final class GameRuntime {
     private static android.app.Application gameApplication;
@@ -74,7 +74,7 @@ public final class GameRuntime {
                     boolean platform = name.startsWith("java.") || name.startsWith("javax.") ||
                             name.startsWith("android.") || name.startsWith("dalvik.") ||
                             name.startsWith("sun.") || name.startsWith("org.w3c.") ||
-                            name.startsWith("org.xml.") || name.startsWith("cn.starripple.launcher.");
+                            name.startsWith("org.xml.") || name.startsWith("cn.ametrine.launcher.");
                     if (!platform) {
                         try { loaded = findClass(name); }
                         catch (ClassNotFoundException ignored) { }
@@ -213,12 +213,12 @@ public final class GameRuntime {
             String packageName = intent.getComponent().getPackageName();
             String className = intent.getComponent().getClassName();
             if (!packageName.equals(gameContext.getPackageName()) &&
-                    !packageName.equals(cn.starripple.launcher.BuildConfig.APPLICATION_ID)) return intent;
-            if (className.startsWith("cn.starripple.launcher.")) return intent;
+                    !packageName.equals(cn.ametrine.launcher.BuildConfig.APPLICATION_ID)) return intent;
+            if (className.startsWith("cn.ametrine.launcher.")) return intent;
             Intent wrapped = InstrumentationHooks.getInjectedIntent(intent);
             wrapped.setComponent(new android.content.ComponentName(
-                    cn.starripple.launcher.BuildConfig.APPLICATION_ID,
-                    cn.starripple.launcher.SecondaryStubActivity.class.getName()));
+                    cn.ametrine.launcher.BuildConfig.APPLICATION_ID,
+                    cn.ametrine.launcher.SecondaryStubActivity.class.getName()));
             return wrapped;
         }
 

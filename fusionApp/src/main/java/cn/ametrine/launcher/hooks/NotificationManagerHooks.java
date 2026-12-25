@@ -1,4 +1,4 @@
-package cn.starripple.launcher.hooks;
+package cn.ametrine.launcher.hooks;
 
 import android.app.NotificationManager;
 import android.content.Context;

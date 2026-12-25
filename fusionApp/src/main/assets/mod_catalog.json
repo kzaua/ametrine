@@ -3,10 +3,10 @@
     {
       "id": "epic-login",
       "name": "Epic 账号登录",
-      "author": "星澜团队（fork EpicUs）",
+      "author": "紫晶团队（fork EpicUs）",
       "description": "用 Epic 账号登录，去掉 Google Play 依赖，解决国内无法登录的问题。源码见 mods/epic-login。",
       "version": "1.1.0",
-      "downloadUrl": "https://github.com/xiao1411533975-lab/StarRipple-Launcher/releases/download/mods/epic-login.zip",
+      "downloadUrl": "https://github.com/kzaua/Ametrine-Launcher/releases/download/mods/epic-login.zip",
       "fileSize": 0,
       "targetPackage": "com.innersloth.spacemafia",
       "category": "账号登录"

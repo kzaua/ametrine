@@ -1,4 +1,4 @@
--keep class cn.starripple.launcher.tools.JniBridge { *; }
+-keep class cn.ametrine.launcher.tools.JniBridge { *; }
 -keepclasseswithmembernames,includedescriptorclasses class * {
     native <methods>;
 }

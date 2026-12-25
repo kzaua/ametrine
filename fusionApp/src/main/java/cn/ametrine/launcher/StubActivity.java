@@ -1,4 +1,4 @@
-package cn.starripple.launcher;
+package cn.ametrine.launcher;
 
 import android.content.Intent;
 import android.os.Bundle;

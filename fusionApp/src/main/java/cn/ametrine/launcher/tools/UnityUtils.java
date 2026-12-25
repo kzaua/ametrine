@@ -1,4 +1,4 @@
-package cn.starripple.launcher.tools;
+package cn.ametrine.launcher.tools;
 
 import java.io.File;
 import java.io.FileInputStream;

@@ -1,4 +1,4 @@
-package cn.starripple.launcher.tools;
+package cn.ametrine.launcher.tools;
 
 import android.app.Application;
 import android.content.Context;
@@ -22,7 +22,7 @@ public class CustomContextWrapper extends ContextWrapper {
     private final Context applicationContext;
 
     public CustomContextWrapper(Context gameContext, Context fusionContext) {
-        this(gameContext, fusionContext, cn.starripple.launcher.hooks.GameRuntime.getGameApplication());
+        this(gameContext, fusionContext, cn.ametrine.launcher.hooks.GameRuntime.getGameApplication());
     }
 
     public CustomContextWrapper(Context gameContext, Context fusionContext, Application application) {

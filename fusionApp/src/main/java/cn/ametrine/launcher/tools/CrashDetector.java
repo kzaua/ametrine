@@ -1,4 +1,4 @@
-package cn.starripple.launcher.tools;
+package cn.ametrine.launcher.tools;
 
 import android.app.ActivityManager;
 import android.app.ApplicationExitInfo;
@@ -157,7 +157,7 @@ public class CrashDetector {
             if (decoded != null) {
                 writer.write(decoded);
             } else {
-                var tombstoneDecoded = cn.starripple.launcher.proto.TombstoneProtos.Tombstone.parseFrom(rawBytes);
+                var tombstoneDecoded = cn.ametrine.launcher.proto.TombstoneProtos.Tombstone.parseFrom(rawBytes);
                 writer.write(tombstoneDecoded.toString());
             }
 

@@ -1,9 +1,9 @@
-package cn.starripple.launcher.hooks;
+package cn.ametrine.launcher.hooks;
 import android.content.pm.PackageManager;
 import android.util.Log;
 
 public class PackageManagerHooks {
-    private static final String TAG = "StarRipple";
+    private static final String TAG = "Ametrine";
     public static void install(android.content.Context fusionContext,
                                          android.content.Context gameContext) throws Exception {
         PackageManager manager = fusionContext.getPackageManager();

@@ -1,4 +1,4 @@
-package cn.starripple.launcher.tools;
+package cn.ametrine.launcher.tools;
 
 /** 单个模组的描述信息，来自模组目录 JSON。 */
 public class ModInfo {

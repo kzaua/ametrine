@@ -1,4 +1,4 @@
-package cn.starripple.launcher.tools;
+package cn.ametrine.launcher.tools;
 
 import android.content.Context;
 
@@ -23,7 +23,7 @@ public final class ModCatalog {
                 mods = parse(new String(buf, 0, read, "UTF-8"));
             }
         } catch (Exception e) {
-            android.util.Log.e("StarRipple", "Failed to load mod catalog", e);
+            android.util.Log.e("Ametrine", "Failed to load mod catalog", e);
         }
         return mods;
     }

@@ -2,7 +2,7 @@
 
 用 **Epic 账号**登录 Android 版《Among Us》的 BepInEx 插件，去掉对 Google Play 登录的依赖，解决国内玩家无法登录的问题。
 
-> 上游：[EpicUs](https://github.com/All-Of-Us-Mods 社区生态之外的第三方开源项目，MIT 许可)。本项目按其 MIT 许可 fork 并整合进 StarRipple 生态，`UPSTREAM_README.md` 保留上游原始说明。
+> 上游：[EpicUs](https://github.com/All-Of-Us-Mods 社区生态之外的第三方开源项目，MIT 许可)。本项目按其 MIT 许可 fork 并整合进 Ametrine 生态，`UPSTREAM_README.md` 保留上游原始说明。
 
 ## ⚠️ 风险与合规
 
@@ -12,8 +12,8 @@
 
 ## 前提
 
-- 游戏 APK 已注入 BepInEx（用 StarRipple 启动器启动即可）。
-- 插件部署到 `/sdcard/Android/data/com.innersloth.spacemafia/files/BepInEx/plugins/`（StarRipple 启动器会把 mod 解压到对应位置）。
+- 游戏 APK 已注入 BepInEx（用 Ametrine 启动器启动即可）。
+- 插件部署到 `/sdcard/Android/data/com.innersloth.spacemafia/files/BepInEx/plugins/`（Ametrine 启动器会把 mod 解压到对应位置）。
 
 ## 构建
 

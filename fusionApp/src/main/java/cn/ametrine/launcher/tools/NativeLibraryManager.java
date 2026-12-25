@@ -1,4 +1,4 @@
-package cn.starripple.launcher.tools;
+package cn.ametrine.launcher.tools;
 
 
 import java.lang.reflect.Method;
@@ -11,7 +11,7 @@ import android.system.Os;
 import dalvik.system.BaseDexClassLoader;
 import java.util.ArrayList;
 
-import cn.starripple.launcher.BootstrapActivity;
+import cn.ametrine.launcher.BootstrapActivity;
 
 public class NativeLibraryManager {
     private static volatile FusionConfig runtimeConfig;

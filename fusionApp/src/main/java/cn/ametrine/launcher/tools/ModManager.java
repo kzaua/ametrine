@@ -1,4 +1,4 @@
-package cn.starripple.launcher.tools;
+package cn.ametrine.launcher.tools;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -18,7 +18,7 @@ import java.util.zip.ZipInputStream;
 
 /** 模组下载、解压到 BepInEx/plugins、版本记录。 */
 public final class ModManager {
-    private static final String TAG = "StarRipple";
+    private static final String TAG = "Ametrine";
     private static final String PREFS = "mod_store";
     private static final String KEY_VERSION_PREFIX = "installed_version_";
 

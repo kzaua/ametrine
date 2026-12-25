@@ -9,7 +9,7 @@
 
 syntax = "proto3";
 
-option java_package = "cn.starripple.launcher.proto";
+option java_package = "cn.ametrine.launcher.proto";
 option java_outer_classname = "TombstoneProtos";
 
 // NOTE TO OEMS:

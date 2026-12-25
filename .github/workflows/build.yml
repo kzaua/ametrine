@@ -55,14 +55,14 @@ jobs:
         if: github.ref_type != 'tag'
         uses: actions/upload-artifact@v6
         with:
-          name: StarRipple-debug
+          name: Ametrine-debug
           path: fusionApp/build/outputs/apk/debug/*.apk
 
       - name: Upload Release APK
         if: github.ref_type == 'tag'
         uses: actions/upload-artifact@v6
         with:
-          name: StarRipple-release-${{ github.ref_name }}
+          name: Ametrine-release-${{ github.ref_name }}
           path: apk-out/*.apk
 
       - uses: softprops/action-gh-release@v2

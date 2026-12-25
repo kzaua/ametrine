@@ -14,7 +14,7 @@ dependencies {
 }
 
 android {
-    namespace = "cn.starripple.launcher"
+    namespace = "cn.ametrine.launcher"
     compileSdk = 37
 
     buildFeatures {
@@ -30,7 +30,7 @@ android {
     defaultConfig {
         minSdk = 24
         targetSdk = 36
-        applicationId = "cn.starripple.launcher"
+        applicationId = "cn.ametrine.launcher"
         versionCode = 1
         versionName = "0.0.1"
         ndk {

@@ -1,4 +1,4 @@
-# 星澜 StarRipple
+# 紫晶 Ametrine
 
 国产开源安卓 Among Us 模组启动器 —— fork 自 [All-Of-Us-Mods/FusionCore](https://github.com/All-Of-Us-Mods/FusionCore) 并国产化。
 
@@ -11,15 +11,15 @@
 
 - 扫描手机上已安装的 IL2CPP Unity 游戏；
 - 一键注入 .NET 10 运行时 + BepInEx 并启动游戏；
-- 模组（C# 编译的 BepInEx 插件，基于 MiraAPI）放入 `StarRipple/<游戏包名>/BepInEx/plugins/` 即生效。
+- 模组（C# 编译的 BepInEx 插件，基于 MiraAPI）放入 `Ametrine/<游戏包名>/BepInEx/plugins/` 即生效。
 
 ## 与上游 FusionCore 的差异（国产化改造）
 
-| 项目 | FusionCore（上游） | 星澜 StarRipple |
+| 项目 | FusionCore（上游） | 紫晶 Ametrine |
 |---|---|---|
-| 包名 / applicationId | `dev.allofus.fusioncore` | `cn.starripple.launcher` |
-| 应用名 | Fusion Core | 星澜 StarRipple |
-| 外部 Mod 目录 | `FusionCore/` | `StarRipple/` |
+| 包名 / applicationId | `dev.allofus.fusioncore` | `cn.ametrine.launcher` |
+| 应用名 | Fusion Core | 紫晶 Ametrine |
+| 外部 Mod 目录 | `FusionCore/` | `Ametrine/` |
 | 界面语言 | 英文（附简/繁中） | 中文为主 |
 | Mod 商店 | 无（仅「打开文件夹」） | 规划中：列表 + 下载 + 解压 + 版本显示 |
 | 社区 / 后端 | 无 | 规划中 |
@@ -54,7 +54,7 @@
 
 ```
 fusionApp/
-  src/main/java/cn/starripple/launcher/   启动器 UI 与注入逻辑（Java/Kotlin）
+  src/main/java/cn/ametrine/launcher/   启动器 UI 与注入逻辑（Java/Kotlin）
   src/main/jni/                            C++ 注入核心（Fusion runtime / IL2CPP hook）
   src/main/assets/                         .NET 运行时 / BepInEx / il2cpp2mono 压缩包
   src/main/jniLibs/                        arm64-v8a 原生库

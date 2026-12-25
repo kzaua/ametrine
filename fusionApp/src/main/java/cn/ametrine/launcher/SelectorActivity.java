@@ -1,4 +1,4 @@
-package cn.starripple.launcher;
+package cn.ametrine.launcher;
 
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
@@ -40,12 +40,12 @@ import java.util.Map;
 import java.util.Set;
 import java.util.zip.ZipFile;
 
-import cn.starripple.launcher.tools.CrashDetector;
-import cn.starripple.launcher.tools.GlobalMetadata;
-import cn.starripple.launcher.tools.Utilities;
+import cn.ametrine.launcher.tools.CrashDetector;
+import cn.ametrine.launcher.tools.GlobalMetadata;
+import cn.ametrine.launcher.tools.Utilities;
 
 public class SelectorActivity extends AppCompatActivity {
-    private static final String TAG = "StarRipple";
+    private static final String TAG = "Ametrine";
     private static final int REQUEST_MANAGE_EXTERNAL_STORAGE = 1001;
     private static final String[] UNITY_ABIS = {"arm64-v8a", "armeabi-v7a", "x86_64", "x86"};
 
@@ -132,7 +132,7 @@ public class SelectorActivity extends AppCompatActivity {
                         }
 
                         try {
-                            String relativePath = "StarRipple/" + entry.packageName;
+                            String relativePath = "Ametrine/" + entry.packageName;
                             Uri directoryUri = Uri.parse("content://com.android.externalstorage.documents/document/primary%3A" + Uri.encode(relativePath));
 
                             Intent intent = new Intent(Intent.ACTION_VIEW);

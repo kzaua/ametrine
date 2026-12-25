@@ -1,4 +1,4 @@
-package cn.starripple.launcher.tools;
+package cn.ametrine.launcher.tools;
 
 import android.content.pm.ApplicationInfo;
 import android.util.Log;

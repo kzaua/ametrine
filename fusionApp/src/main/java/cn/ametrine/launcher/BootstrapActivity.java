@@ -1,4 +1,4 @@
-package cn.starripple.launcher;
+package cn.ametrine.launcher;
 
 import android.content.ComponentName;
 import android.content.Context;
@@ -36,23 +36,23 @@ import java.util.Objects;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicReference;
 
-import cn.starripple.launcher.hooks.InstrumentationHooks;
-import cn.starripple.launcher.hooks.ActivityManagerHooks;
-import cn.starripple.launcher.hooks.NotificationManagerHooks;
-import cn.starripple.launcher.hooks.PackageManagerHooks;
-import cn.starripple.launcher.hooks.GameRuntime;
-import cn.starripple.launcher.tools.FusionConfig;
-import cn.starripple.launcher.tools.GlobalMetadata;
-import cn.starripple.launcher.tools.Il2CppApiMapper;
-import cn.starripple.launcher.tools.UnityBaseLibraries;
-import cn.starripple.launcher.tools.LibUnityDownloader;
-import cn.starripple.launcher.tools.NativeLibraryManager;
-import cn.starripple.launcher.tools.Utilities;
-import cn.starripple.launcher.tools.UnityUtils;
+import cn.ametrine.launcher.hooks.InstrumentationHooks;
+import cn.ametrine.launcher.hooks.ActivityManagerHooks;
+import cn.ametrine.launcher.hooks.NotificationManagerHooks;
+import cn.ametrine.launcher.hooks.PackageManagerHooks;
+import cn.ametrine.launcher.hooks.GameRuntime;
+import cn.ametrine.launcher.tools.FusionConfig;
+import cn.ametrine.launcher.tools.GlobalMetadata;
+import cn.ametrine.launcher.tools.Il2CppApiMapper;
+import cn.ametrine.launcher.tools.UnityBaseLibraries;
+import cn.ametrine.launcher.tools.LibUnityDownloader;
+import cn.ametrine.launcher.tools.NativeLibraryManager;
+import cn.ametrine.launcher.tools.Utilities;
+import cn.ametrine.launcher.tools.UnityUtils;
 
 public class BootstrapActivity extends AppCompatActivity {
 
-    private static final String TAG = "StarRipple";
+    private static final String TAG = "Ametrine";
 
     public static final String EXTRA_TARGET_PACKAGE = "target_package";
     public static final String EXTRA_USE_ORIGINAL_LIBUNITY = "og_libunity";

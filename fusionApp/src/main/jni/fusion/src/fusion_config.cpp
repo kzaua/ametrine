@@ -148,7 +148,7 @@ FusionConfig fusion_parse_config(JNIEnv *env, jobject jFusionConfig)
     FusionConfig config{};
 
     jclass configClass = find_class_in_app_classloader(env,
-                                                       "cn/starripple/launcher/tools/FusionConfig");
+                                                       "cn/ametrine/launcher/tools/FusionConfig");
     if (!configClass)
     {
         log(LogLevel::ERROR, TAG, "Failed to find FusionConfig class!");

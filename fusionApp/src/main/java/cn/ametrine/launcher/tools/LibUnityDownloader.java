@@ -1,4 +1,4 @@
-package cn.starripple.launcher.tools;
+package cn.ametrine.launcher.tools;
 
 import android.util.Log;
 
@@ -15,7 +15,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.FutureTask;
 
 public final class LibUnityDownloader {
-    private static final String TAG = "StarRipple";
+    private static final String TAG = "Ametrine";
     private static final String LIBUNITY_DOWNLOAD_URL = "https://github.com/All-Of-Us-Mods/FusionCore.UnityDependencies/releases/download/";
     private static final String LIBUNITY_CACHE_META_FILE = "libunity.cache.properties";
 

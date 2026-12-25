@@ -35,7 +35,7 @@
     <meta-data android:name="unity.auto-report-fully-drawn" android:value="true" />
     <meta-data android:name="com.google.android.gms.version" android:value="12451000" />
     <activity
-        android:name="cn.starripple.launcher.SelectorActivity"
+        android:name="cn.ametrine.launcher.SelectorActivity"
         android:theme="@style/Theme.Material3.Dark.NoActionBar" android:exported="true"
         android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density"
         >
@@ -45,32 +45,32 @@
       </intent-filter>
     </activity>
     <activity
-        android:name="cn.starripple.launcher.BootstrapActivity"
+        android:name="cn.ametrine.launcher.BootstrapActivity"
         android:theme="@style/Theme.Material3.Dark.NoActionBar"
         android:screenOrientation="locked"
         android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density"
         android:launchMode="singleTask"
         android:exported="false" />
     <activity
-        android:name="cn.starripple.launcher.GameSettingsActivity"
+        android:name="cn.ametrine.launcher.GameSettingsActivity"
         android:theme="@style/Theme.Material3.Dark.NoActionBar"
         android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density"
         android:exported="false" />
     <activity
-        android:name="cn.starripple.launcher.ModStoreActivity"
+        android:name="cn.ametrine.launcher.ModStoreActivity"
         android:theme="@style/Theme.Material3.Dark.NoActionBar"
         android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density"
         android:exported="false" />
     <!-- StubActivity for dynamic loading of unregistered activities -->
     <activity
-        android:name="cn.starripple.launcher.SecondaryStubActivity"
+        android:name="cn.ametrine.launcher.SecondaryStubActivity"
         android:theme="@style/UnityThemeSelector"
         android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density"
         android:hardwareAccelerated="true"
         android:launchMode="standard"
         android:exported="false" />
     <activity
-        android:name="cn.starripple.launcher.StubActivity"
+        android:name="cn.ametrine.launcher.StubActivity"
         android:theme="@style/UnityThemeSelector"
         android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density"
         android:hardwareAccelerated="true"

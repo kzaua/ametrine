@@ -1,4 +1,4 @@
-package cn.starripple.launcher.tools;
+package cn.ametrine.launcher.tools;
 
 import android.app.Activity;
 import android.os.Handler;
@@ -9,7 +9,7 @@ import android.widget.TextView;
 
 import java.util.Locale;
 
-import cn.starripple.launcher.R;
+import cn.ametrine.launcher.R;
 
 public class JniBridge {
     private static final String TAG = "JniBridge";

@@ -1,4 +1,4 @@
-package cn.starripple.launcher.hooks;
+package cn.ametrine.launcher.hooks;
 
 import android.app.Activity;
 import android.content.ComponentName;
@@ -7,8 +7,8 @@ import android.content.pm.ActivityInfo;
 import android.util.Log;
 
 
-import cn.starripple.launcher.BuildConfig;
-import cn.starripple.launcher.StubActivity;
+import cn.ametrine.launcher.BuildConfig;
+import cn.ametrine.launcher.StubActivity;
 
 /** Intent wrapping and orientation support for dynamically loaded activities. */
 public class InstrumentationHooks {
