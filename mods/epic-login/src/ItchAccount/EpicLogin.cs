@@ -255,6 +255,20 @@ public static class EpicLogin
             return;
         }
         if (HasToken) return;
+        // 优先读启动器写好的 token 文件（绕过 code 换票，避免被 DeleteTokenFile 删除）
+        string preTok = ReadTokenFile();
+        if (!string.IsNullOrEmpty(preTok))
+        {
+            int pbar = preTok.IndexOf('|');
+            if (pbar > 0)
+            {
+                int pst = 0;
+                int.TryParse(preTok.Substring(0, pbar), out pst);
+                L.LogInfo("[Epic] 读取启动器写入的 token 文件");
+                OnExchangeDone(preTok.Substring(pbar + 1), pst);
+                return;
+            }
+        }
         long now = DateTime.UtcNow.Ticks;
         if (now < _nextCodeCheck) return;
         _nextCodeCheck = now + TimeSpan.TicksPerMillisecond * 300;

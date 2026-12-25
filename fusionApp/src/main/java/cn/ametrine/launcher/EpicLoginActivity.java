@@ -15,6 +15,8 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
 
+import org.json.JSONObject;
+
 import cn.ametrine.launcher.tools.EpicAuth;
 
 /** Epic 账号登录：WebView 打开授权页，拦截回跳 code，换票并保存用户名。 */
@@ -91,6 +93,21 @@ public class EpicLoginActivity extends AppCompatActivity {
         }
     }
 
+    private void writeTokenToGame(String body) {
+        try {
+            File dir = new File(Environment.getExternalStorageDirectory(),
+                    "Ametrine/com.innersloth.spacemafia");
+            if (!dir.exists()) {
+                dir.mkdirs();
+            }
+            File f = new File(dir, "epic_token.txt");
+            try (FileOutputStream fos = new FileOutputStream(f)) {
+                fos.write(("200|" + body).getBytes(StandardCharsets.UTF_8));
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
     private String extractCode(String url) {
         int i = url.indexOf("code=");
         if (i < 0) {
@@ -116,8 +133,11 @@ public class EpicLoginActivity extends AppCompatActivity {
             String username = null;
             String err = "登录失败";
             try {
-                String idToken = EpicAuth.exchange(code, verifier, secret);
-                if (idToken != null) {
+                String body = EpicAuth.exchangeRaw(code, verifier, secret);
+                writeTokenToGame(body);
+                JSONObject j = new JSONObject(body);
+                String idToken = j.optString("id_token", null);
+                if (idToken != null && idToken.length() > 0) {
                     username = EpicAuth.extractUsername(idToken);
                 }
             } catch (Exception e) {

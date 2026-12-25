@@ -59,8 +59,8 @@ public final class EpicAuth {
         }
     }
 
-    /** 用授权码换 id_token。clientSecret 是游戏 EOS 应用的密钥（需自行提取）。 */
-    public static String exchange(String code, String verifier, String clientSecret) throws Exception {
+    /** 用授权码换票，返回完整响应体（JSON）。clientSecret 是游戏 EOS 应用的密钥。 */
+    public static String exchangeRaw(String code, String verifier, String clientSecret) throws Exception {
         String body = "grant_type=authorization_code"
                 + "&code=" + enc(code)
                 + "&redirect_uri=" + enc(REDIRECT)
@@ -83,6 +83,12 @@ public final class EpicAuth {
         if (code2 < 200 || code2 >= 300) {
             throw new Exception("HTTP " + code2 + " " + resp);
         }
+        return resp;
+    }
+
+    /** 用授权码换 id_token。 */
+    public static String exchange(String code, String verifier, String clientSecret) throws Exception {
+        String resp = exchangeRaw(code, verifier, clientSecret);
         JSONObject j = new JSONObject(resp);
         return j.optString("id_token", null);
     }
