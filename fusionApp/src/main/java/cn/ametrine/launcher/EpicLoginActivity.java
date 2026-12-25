@@ -2,6 +2,8 @@ package cn.ametrine.launcher;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
@@ -17,6 +19,7 @@ public class EpicLoginActivity extends AppCompatActivity {
     public static final String KEY_USERNAME = "username";
 
     private String verifier;
+    private boolean handled = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,21 +32,38 @@ public class EpicLoginActivity extends AppCompatActivity {
 
         web.setWebViewClient(new WebViewClient() {
             @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                String url = request.getUrl() == null ? "" : request.getUrl().toString();
+                return handleCallback(url);
+            }
+
+            @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                if (url.startsWith(EpicAuth.REDIRECT)) {
-                    String code = extractCode(url);
-                    if (code != null) {
-                        doExchange(code);
-                    } else {
-                        Toast.makeText(EpicLoginActivity.this, "授权失败", Toast.LENGTH_SHORT).show();
-                        finish();
-                    }
-                    return true;
-                }
-                return false;
+                return handleCallback(url);
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                String url = request.getUrl() == null ? "" : request.getUrl().toString();
+                handleCallback(url);
             }
         });
         web.loadUrl(EpicAuth.buildAuthUrl(verifier));
+    }
+
+    private boolean handleCallback(String url) {
+        if (handled || url == null || !url.startsWith(EpicAuth.REDIRECT)) {
+            return false;
+        }
+        handled = true;
+        String code = extractCode(url);
+        if (code != null && code.length() > 0) {
+            doExchange(code);
+        } else {
+            Toast.makeText(this, "授权失败", Toast.LENGTH_SHORT).show();
+            finish();
+        }
+        return true;
     }
 
     private String extractCode(String url) {
