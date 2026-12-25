@@ -59,6 +59,12 @@
     <string name="mod_install_success">Mod installed.</string>
     <string name="mod_install_failed">Install failed: %1$s</string>
     <string name="app_name_en">Ametrine</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_lobby">Lobby</string>
+    <string name="home_mods_empty">No mods yet. Put dll files into the mod folder.</string>
+    <string name="account_not_logged_in">Not signed in</string>
+    <string name="account_login">Sign in</string>
+    <string name="account_name_hint">Enter your name</string>
     <string name="selector_action_launch">Launch Among Us</string>
     <string name="selector_amongus_ready">Among Us detected · Ready</string>
     <string name="selector_amongus_missing">Among Us not installed</string>

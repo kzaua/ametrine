@@ -52,6 +52,12 @@
     <string name="mod_install_success">模組安裝成功。</string>
     <string name="mod_install_failed">安裝失敗：%1$s</string>
     <string name="app_name_en">Ametrine</string>
+    <string name="nav_home">首頁</string>
+    <string name="nav_lobby">大廳</string>
+    <string name="home_mods_empty">暫無模組，把 dll 放進 mod 資料夾即可</string>
+    <string name="account_not_logged_in">未登入</string>
+    <string name="account_login">登入</string>
+    <string name="account_name_hint">輸入你的名字</string>
     <string name="selector_action_launch">啟動 Among Us</string>
     <string name="selector_amongus_ready">已偵測到 Among Us</string>
     <string name="selector_amongus_missing">未偵測到 Among Us</string>

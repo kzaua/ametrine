@@ -29,6 +29,9 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.fragment.app.Fragment;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.io.File;
 import java.io.InputStream;
@@ -62,15 +65,24 @@ public class SelectorActivity extends AppCompatActivity {
         int basePadding = Math.round(getResources().getDisplayMetrics().density * 16f);
         Utilities.applyWindowInsets(root, basePadding);
 
-        findViewById(R.id.selector_action_mods).setOnClickListener(v ->
-                startActivity(new Intent(this, ModStoreActivity.class)));
+        BottomNavigationView nav = findViewById(R.id.bottom_nav);
+        nav.setOnItemSelectedListener(item -> {
+            if (item.getItemId() == R.id.nav_home) {
+                switchTo(new HomeFragment());
+                return true;
+            } else if (item.getItemId() == R.id.nav_lobby) {
+                switchTo(new LobbyFragment());
+                return true;
+            }
+            return false;
+        });
 
-        findViewById(R.id.selector_action_launch).setOnClickListener(v ->
-                maybeLaunchBootstrap(AMONG_US_PACKAGE));
+        if (savedInstanceState == null) {
+            nav.setSelectedItemId(R.id.nav_home);
+        }
 
         var handler = new Handler(getMainLooper());
         handler.postDelayed(()->{
-            updateStatus();
             if (!hasExternalStorageManagerAccess()) {
                 requestExternalStorageManagerAccess();
             } else {
@@ -79,16 +91,17 @@ public class SelectorActivity extends AppCompatActivity {
         }, 100);
     }
 
-    private void updateStatus() {
-        TextView status = findViewById(R.id.selector_status);
-        View launch = findViewById(R.id.selector_action_launch);
+    private void switchTo(Fragment fragment) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.selector_container, fragment)
+                .commit();
+    }
 
+    public void onLaunchClicked() {
         if (isAmongUsInstalled()) {
-            status.setText(R.string.selector_amongus_ready);
-            launch.setEnabled(true);
+            maybeLaunchBootstrap(AMONG_US_PACKAGE);
         } else {
-            status.setText(R.string.selector_amongus_missing);
-            launch.setEnabled(false);
+            Toast.makeText(this, R.string.selector_amongus_missing, Toast.LENGTH_LONG).show();
         }
     }
 

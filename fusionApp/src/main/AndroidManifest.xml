@@ -57,7 +57,7 @@
         android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density"
         android:exported="false" />
     <activity
-        android:name="cn.ametrine.launcher.ModStoreActivity"
+        android:name="cn.ametrine.launcher.EpicLoginActivity"
         android:theme="@style/Theme.Material3.Dark.NoActionBar"
         android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density"
         android:exported="false" />
