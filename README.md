@@ -31,6 +31,12 @@
 - 目前仅支持 BepInEx Fusion（BepInEx 的自定义 fork），尚无 MelonLoader 支持。
 - 启动器会自动检测 Unity 版本，并下载未剥离的 `libunity.so`。
 
+## 已知问题（继承自上游 FusionCore）
+
+- **Android 16（API 36）兼容性**：上游 FusionCore 在 Android 16 上存在已知的启动崩溃（Among Us）与插件加载失败问题，见 [FusionCore #24](https://github.com/All-Of-Us-Mods/FusionCore/issues/24) 与 [#38](https://github.com/All-Of-Us-Mods/FusionCore/issues/38)，**均未解决**。本项目 fork 自 FusionCore，同样继承该风险。
+- 上游主要在 Android 11–15 上测试；Android 7.0（API 24）仅为最低支持版本，不保证可用。
+- 若遇到闪退，可尝试：关闭「下载未剥离的 libunity」、更换游戏版本、或关注上游修复进度。
+
 ## 构建
 
 需要 Android Studio + JDK 17 + Android SDK（compileSdk 37）+ NDK + CMake 3.22.1。本仓库含大量 C++ JNI 代码，需 NDK 交叉编译 arm64-v8a。
