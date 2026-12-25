@@ -5,77 +5,67 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="?android:attr/colorBackground"
-    android:padding="16dp">
+    android:gravity="center_horizontal"
+    android:padding="28dp">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingBottom="6dp">
-
-        <TextView
-            android:id="@+id/selector_title"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/selector_title"
-            android:textColor="?android:attr/textColorPrimary"
-            android:textSize="24sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/selector_action_mods"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/selector_action_mods" />
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/selector_subtitle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/selector_subtitle"
-        android:textColor="?android:attr/textColorSecondary"
-        android:textSize="14sp"
-        android:paddingBottom="14dp" />
-
-    <LinearLayout
-        android:id="@+id/selector_loading"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        >
-        <ProgressBar
-            android:layout_width="48dp"
-            android:layout_height="48dp" />
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:text="@string/loading"
-            android:autoSizeTextType="uniform"
-            />
-    </LinearLayout>
-
-    <ListView
-        android:id="@+id/selector_list"
+    <View
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:divider="@android:color/transparent"
-        android:dividerHeight="0dp"
-        android:clipToPadding="false"
-        android:paddingTop="2dp"
-        android:paddingBottom="6dp" >
-    </ListView>
+        android:layout_weight="1" />
 
     <TextView
-        android:id="@+id/selector_empty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        android:textColor="@color/amethyst_primary"
+        android:textSize="36sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name_en"
+        android:textColor="?android:attr/textColorSecondary"
+        android:textSize="14sp"
+        android:layout_marginTop="2dp"
+        android:letterSpacing="0.25" />
+
+    <TextView
+        android:id="@+id/selector_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
+        android:text="@string/loading"
+        android:textColor="?android:attr/textColorSecondary"
+        android:textSize="15sp" />
+
+    <Button
+        android:id="@+id/selector_action_launch"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:text="@string/selector_empty_not_installed"
-        android:textColor="?android:attr/textColorSecondary"
-        android:visibility="gone" />
+        android:layout_marginTop="24dp"
+        android:text="@string/selector_action_launch"
+        android:textSize="18sp"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp"
+        android:backgroundTint="@color/amethyst_primary"
+        android:enabled="false" />
+
+    <TextView
+        android:id="@+id/selector_action_mods"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/mod_store_title"
+        android:textColor="@color/amethyst_primary"
+        android:textSize="16sp"
+        android:padding="12dp"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
 </LinearLayout>
-

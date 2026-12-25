@@ -48,6 +48,7 @@ public class SelectorActivity extends AppCompatActivity {
     private static final String TAG = "Ametrine";
     private static final int REQUEST_MANAGE_EXTERNAL_STORAGE = 1001;
     private static final String[] UNITY_ABIS = {"arm64-v8a", "armeabi-v7a", "x86_64", "x86"};
+    private static final String AMONG_US_PACKAGE = "com.innersloth.spacemafia";
 
     private String pendingLaunchPackage;
     private String pendingMetadataPackage;
@@ -64,9 +65,12 @@ public class SelectorActivity extends AppCompatActivity {
         findViewById(R.id.selector_action_mods).setOnClickListener(v ->
                 startActivity(new Intent(this, ModStoreActivity.class)));
 
+        findViewById(R.id.selector_action_launch).setOnClickListener(v ->
+                maybeLaunchBootstrap(AMONG_US_PACKAGE));
+
         var handler = new Handler(getMainLooper());
         handler.postDelayed(()->{
-            populateList();
+            updateStatus();
             if (!hasExternalStorageManagerAccess()) {
                 requestExternalStorageManagerAccess();
             } else {
@@ -75,85 +79,26 @@ public class SelectorActivity extends AppCompatActivity {
         }, 100);
     }
 
-    private void populateList() {
-        ListView listView = findViewById(R.id.selector_list);
-        TextView emptyView = findViewById(R.id.selector_empty);
-        listView.setEmptyView(emptyView);
+    private void updateStatus() {
+        TextView status = findViewById(R.id.selector_status);
+        View launch = findViewById(R.id.selector_action_launch);
 
-        List<AppEntry> installedTargets = resolveInstalledTargets();
-        Drawable defaultIcon = getPackageManager().getDefaultActivityIcon();
-        ArrayAdapter<AppEntry> adapter = new ArrayAdapter<>(
-                this,
-                R.layout.item_selector_target,
-                installedTargets
-        ) {
-            @NonNull
-            @Override
-            public View getView(int position, View convertView, @NonNull ViewGroup parent) {
-                RowHolder holder;
-                if (convertView == null) {
-                    convertView = LayoutInflater.from(getContext())
-                            .inflate(R.layout.item_selector_target, parent, false);
-                    holder = new RowHolder(
-                            convertView.findViewById(R.id.row_icon),
-                            convertView.findViewById(R.id.row_name),
-                            convertView.findViewById(R.id.row_package),
-                            convertView.findViewById(R.id.row_version)
-                    );
-                    convertView.setTag(holder);
-                } else {
-                    holder = (RowHolder) convertView.getTag();
-                }
+        if (isAmongUsInstalled()) {
+            status.setText(R.string.selector_amongus_ready);
+            launch.setEnabled(true);
+        } else {
+            status.setText(R.string.selector_amongus_missing);
+            launch.setEnabled(false);
+        }
+    }
 
-                AppEntry entry = getItem(position);
-                if (entry != null) {
-                    holder.icon.setImageDrawable(entry.icon != null ? entry.icon : defaultIcon);
-                    holder.name.setText(entry.label);
-                    holder.packageName.setText(entry.packageName);
-                    String version = Utilities.formatVersionText(entry.versionName, entry.versionCode);
-                    holder.version.setText(version);
-
-                    ImageButton settingsButton = convertView.findViewById(R.id.selector_action_settings);
-                    settingsButton.setOnClickListener(v -> {
-                        var intent = new Intent(getContext(), GameSettingsActivity.class);
-                        intent.putExtra(GameSettingsActivity.EXTRA_PACKAGE_NAME, entry.packageName);
-                        startActivity(intent);
-                    });
-
-                    ImageButton folderButton = convertView.findViewById(R.id.selector_action_folder);
-                    folderButton.setOnClickListener(v -> {
-                        File folder = Utilities.getExternalFusionCoreDirectory(entry.packageName, null);
-
-                        if (!folder.exists() && !folder.mkdirs()) {
-                            String message = getString(R.string.selector_folder_create_failed, folder.getAbsolutePath());
-                            Toast.makeText(getContext(), message, Toast.LENGTH_LONG).show();
-                            Log.e(TAG, message);
-                            return;
-                        }
-
-                        try {
-                            String relativePath = "Ametrine/" + entry.packageName;
-                            Uri directoryUri = Uri.parse("content://com.android.externalstorage.documents/document/primary%3A" + Uri.encode(relativePath));
-
-                            Intent intent = new Intent(Intent.ACTION_VIEW);
-                            intent.setDataAndType(directoryUri, "vnd.android.document/directory");
-                            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-
-                            startActivity(intent);
-                        } catch (Exception e) {
-                            Log.e(TAG, "Unable to open folder", e);
-                            Toast.makeText(getContext(), getString(R.string.selector_no_file_manager), Toast.LENGTH_LONG).show();
-                        }
-                    });
-
-                    convertView.setOnClickListener((v) -> maybeLaunchBootstrap(entry.packageName));
-                }
-
-                return convertView;
-            }
-        };
-        listView.setAdapter(adapter);
-        findViewById(R.id.selector_loading).setVisibility(View.GONE);
+    private boolean isAmongUsInstalled() {
+        try {
+            getPackageManager().getApplicationInfo(AMONG_US_PACKAGE, 0);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
     }
 
     @Override
@@ -185,75 +130,6 @@ public class SelectorActivity extends AppCompatActivity {
         }
 
         Toast.makeText(this, getString(R.string.selector_storage_permission_required), Toast.LENGTH_LONG).show();
-    }
-
-    private List<AppEntry> resolveInstalledTargets() {
-        PackageManager pm = getPackageManager();
-        List<AppEntry> result = new ArrayList<>();
-        Set<String> seenPackages = new HashSet<>();
-
-        Intent launchIntent = new Intent(Intent.ACTION_MAIN);
-        launchIntent.addCategory(Intent.CATEGORY_LAUNCHER);
-        List<ResolveInfo> activities = pm.queryIntentActivities(launchIntent, PackageManager.MATCH_ALL);
-
-        for (ResolveInfo resolveInfo : activities) {
-            String packageName = resolveInfo.activityInfo.packageName;
-            if (packageName == null || !seenPackages.add(packageName)) {
-                continue;
-            }
-            if (packageName.equals(getPackageName())) {
-                continue;
-            }
-
-            ApplicationInfo info;
-            try {
-                info = pm.getApplicationInfo(packageName, 0);
-            } 
-            catch (PackageManager.NameNotFoundException e) {
-                continue;
-            }
-
-            if ((info.flags & ApplicationInfo.FLAG_SYSTEM) != 0) {
-                continue;
-            }
-
-            if (!hasIl2Cpp(info)) {
-                continue;
-            }
-
-            String label = packageName;
-            Drawable icon = pm.getDefaultActivityIcon();
-            String versionName = "Unknown";
-            long versionCode = 0L;
-            try {
-                label = pm.getApplicationLabel(info).toString();
-                icon = pm.getApplicationIcon(info);
-
-                PackageInfo packageInfo;
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    packageInfo = pm.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0));
-                } else {
-                    packageInfo = pm.getPackageInfo(packageName, 0);
-                }
-                if (packageInfo.versionName != null && !packageInfo.versionName.isEmpty()) {
-                    versionName = packageInfo.versionName;
-                }
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                    versionCode = packageInfo.getLongVersionCode();
-                } else {
-                    //noinspection deprecation
-                    versionCode = packageInfo.versionCode;
-                }
-            } catch (Exception e) {
-                Log.w(TAG, "Failed to resolve metadata for package: " + packageName, e);
-            }
-
-            Log.i(TAG, "Found installed target: " + packageName + " (" + label + ")");
-            result.add(new AppEntry(packageName, label, icon, versionName, versionCode,
-                    GlobalMetadata.isEncrypted(info)));
-        }
-
-        return result;
     }
 
     private static boolean hasIl2Cpp(ApplicationInfo info) {

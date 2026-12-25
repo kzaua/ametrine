@@ -52,4 +52,8 @@
     <string name="mod_action_installing">安装中…</string>
     <string name="mod_install_success">模组安装成功。</string>
     <string name="mod_install_failed">安装失败：%1$s</string>
+    <string name="app_name_en">Ametrine</string>
+    <string name="selector_action_launch">启动 Among Us</string>
+    <string name="selector_amongus_ready">已检测到 Among Us</string>
+    <string name="selector_amongus_missing">未检测到 Among Us</string>
 </resources>
