@@ -62,6 +62,9 @@ public class EpicLoginActivity extends AppCompatActivity {
     private void doExchange(String code) {
         SharedPreferences sp = getSharedPreferences(PREFS, MODE_PRIVATE);
         String secret = sp.getString(KEY_SECRET, "");
+        if (secret == null || secret.isEmpty()) {
+            secret = EpicAuth.CLIENT_SECRET;
+        }
         new Thread(() -> {
             String username = null;
             String err = "登录失败";

@@ -17,6 +17,7 @@ import java.security.SecureRandom;
 /** Epic 账号 OAuth（PKCE）：生成授权 URL、换票、解析用户名。仅 HTTP，不依赖游戏内 EOS。 */
 public final class EpicAuth {
     public static final String CLIENT_ID = "xyza7891qtrmoYLr86we6DlfCA1RRsp8";
+    public static final String CLIENT_SECRET = "nGThQanzvthA2HPaARXe/xutzsKyx5WJveNkBx44ti4";
     public static final String REDIRECT = "eos.xyza7891qtrmoYLr86we6DlfCA1RRsp8://epic/auth";
     private static final String TOKEN_URL = "https://api.epicgames.dev/epic/oauth/v2/token";
 
