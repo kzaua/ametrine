@@ -233,6 +233,8 @@ public static class EpicLogin
 
     public static void Poll()
     {
+        ManagedConnect.RetryIfPending();
+        ManagedConnect.PollResult();
         string helperCode = ItchOAuth.EpicPendingCode;
         if (!string.IsNullOrEmpty(helperCode))
         {

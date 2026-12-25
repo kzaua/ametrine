@@ -7,18 +7,22 @@ namespace ItchAccount;
 /// 托管侧 EOS Connect 登录：替代旧版 neonau_* native 接口（新版游戏已移除）。
 public static class ManagedConnect
 {
-    private delegate void LoginCb(ref LoginCallbackInfo data);
+    private static bool _pending;
+    private static string _pendingToken = "";
+    private static long _lastRetry;
+    private static bool _waiting;
+    private static long _loginStart;
 
     public static void Login(string idToken)
     {
         try
         {
             var eos = NativeLogin.Find();
-            if (eos == null) { Plugin.L.LogError("[MC] no EOSManager"); return; }
+            if (eos == null) { ScheduleRetry(idToken, "no EOSManager"); return; }
             var platform = eos.PlatformInterface;
-            if (platform == null) { Plugin.L.LogError("[MC] no platform"); return; }
+            if (platform == null) { ScheduleRetry(idToken, "no platform"); return; }
             var connect = platform.GetConnectInterface();
-            if (connect == null) { Plugin.L.LogError("[MC] no connect"); return; }
+            if (connect == null) { ScheduleRetry(idToken, "no connect"); return; }
 
             var creds = new Credentials();
             creds.Token = idToken;
@@ -27,36 +31,73 @@ public static class ManagedConnect
             var options = new LoginOptions();
             options.Credentials = new Il2CppSystem.Nullable<Credentials>(creds);
 
-            LoginCb mono = OnLogin;
-            var cb = Il2CppInterop.Runtime.DelegateSupport.ConvertDelegate<OnLoginCallback>(mono);
+            _pending = false;
+            _waiting = true;
+            _loginStart = DateTime.UtcNow.Ticks;
             Plugin.L.LogInfo("[MC] Login EpicIdToken len=" + idToken.Length);
-            connect.Login(ref options, null, cb);
+            connect.Login(ref options, null, null);
         }
-        catch (Exception e) { Plugin.L.LogError("[MC] login: " + e); }
+        catch (Exception e)
+        {
+            Plugin.L.LogError("[MC] login: " + e);
+            ScheduleRetry(idToken, "exception");
+        }
     }
 
-    private static void OnLogin(ref LoginCallbackInfo data)
+    /// EOS 平台可能还没初始化完，挂起并延迟重试。
+    private static void ScheduleRetry(string idToken, string why)
     {
+        _pending = true;
+        _pendingToken = idToken;
+        _lastRetry = DateTime.UtcNow.Ticks;
+        Plugin.L.LogInfo("[MC] 延迟重试（" + why + "）");
+    }
+
+    public static void RetryIfPending()
+    {
+        if (!_pending || _pendingToken.Length == 0) return;
+        if (DateTime.UtcNow.Ticks - _lastRetry < TimeSpan.TicksPerSecond * 2) return;
+        _lastRetry = DateTime.UtcNow.Ticks;
+        Login(_pendingToken);
+    }
+
+    /// 每帧轮询登录结果（Login 无回调时用）。返回 true 表示已处理。
+    public static void PollResult()
+    {
+        if (!_waiting || NativeLogin.ConnectOk) return;
         try
         {
-            Plugin.L.LogInfo("[MC] result=" + data.ResultCode);
-            if (data.ResultCode == Result.Success)
+            var eos = NativeLogin.Find();
+            if (eos == null) return;
+            var platform = eos.PlatformInterface;
+            if (platform == null) return;
+            var connect = platform.GetConnectInterface();
+            if (connect == null) return;
+
+            int count = connect.GetLoggedInUsersCount();
+            if (count > 0)
             {
                 string puid = "";
-                try { puid = data.LocalUserId == null ? "" : data.LocalUserId.ToString(); } catch { }
-                Plugin.L.LogInfo("[MC] Connect OK puid=" + puid);
+                var user = connect.GetLoggedInUserByIndex(0);
+                if (user != null)
+                {
+                    try { puid = user.ToString(); } catch { }
+                    if (!user.IsValid()) { Plugin.L.LogInfo("[MC] 用户无效，继续等"); return; }
+                }
+                _waiting = false;
+                Plugin.L.LogInfo("[MC] 轮询到登录用户 count=" + count + " puid=" + puid);
                 NativeLogin.ConnectOk = true;
                 NativeLogin.ConnectUid = puid;
                 NativeLogin.PuidString = puid;
                 NativeLogin.FinishFlow();
                 EpicLogin.Status = "游戏内登录成功";
             }
-            else
+            else if (DateTime.UtcNow.Ticks - _loginStart > TimeSpan.TicksPerSecond * 30)
             {
-                EpicLogin.Status = "Connect 失败 " + data.ResultCode;
-                Plugin.L.LogError("[MC] failed: " + data.ResultCode);
+                _waiting = false;
+                Plugin.L.LogError("[MC] 登录超时（30 秒无用户）");
             }
         }
-        catch (Exception e) { Plugin.L.LogError("[MC] cb: " + e); }
+        catch (Exception e) { Plugin.L.LogError("[MC] poll: " + e); }
     }
 }
