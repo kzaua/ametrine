@@ -31,7 +31,7 @@ jobs:
         run: ./gradlew assembleDebug
 
       - name: Decode keystore
-        if: github.ref_type == 'tag'
+        if: github.ref_type == 'tag' && secrets.KEYSTORE_BASE64 != ''
         run: |
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > ${{ runner.temp }}/keystore.jks
 
