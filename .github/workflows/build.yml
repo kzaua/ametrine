@@ -34,13 +34,16 @@ jobs:
         if: github.ref_type == 'tag'
         run: |
           set -e
+          mkdir -p apk-out
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/keystore.jks"
             export KEYSTORE_PATH="$RUNNER_TEMP/keystore.jks"
             ./gradlew assembleRelease
+            cp fusionApp/build/outputs/apk/release/*.apk apk-out/
           else
             echo "::warning::未配置签名密钥，改用 debug 签名构建"
             ./gradlew assembleDebug
+            cp fusionApp/build/outputs/apk/debug/*.apk apk-out/
           fi
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -60,14 +63,10 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: StarRipple-release-${{ github.ref_name }}
-          path: |
-            fusionApp/build/outputs/apk/release/*.apk
-            fusionApp/build/outputs/apk/debug/*.apk
+          path: apk-out/*.apk
 
       - uses: softprops/action-gh-release@v2
         if: github.ref_type == 'tag'
         with:
           draft: true
-          files: |
-            fusionApp/build/outputs/apk/release/*.apk
-            fusionApp/build/outputs/apk/debug/*.apk
+          files: apk-out/*.apk
