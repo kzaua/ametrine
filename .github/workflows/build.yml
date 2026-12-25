@@ -31,22 +31,18 @@ jobs:
         run: ./gradlew assembleDebug
 
       - name: Decode keystore
-        if: github.ref_type == 'tag' && secrets.KEYSTORE_BASE64 != ''
+        if: github.ref_type == 'tag'
         run: |
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > ${{ runner.temp }}/keystore.jks
 
       - name: Build Release APK
-        if: github.ref_type == 'tag' && secrets.KEYSTORE_BASE64 != ''
+        if: github.ref_type == 'tag'
         run: ./gradlew assembleRelease
         env:
           KEYSTORE_PATH: ${{ runner.temp }}/keystore.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-
-      - name: Build Debug APK (release fallback)
-        if: github.ref_type == 'tag' && secrets.KEYSTORE_BASE64 == ''
-        run: ./gradlew assembleDebug
 
       - name: Upload Debug APK
         if: github.ref_type != 'tag'
@@ -60,14 +56,10 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: StarRipple-release-${{ github.ref_name }}
-          path: |
-            fusionApp/build/outputs/apk/release/*.apk
-            fusionApp/build/outputs/apk/debug/*.apk
+          path: fusionApp/build/outputs/apk/release/*.apk
 
       - uses: softprops/action-gh-release@v2
         if: github.ref_type == 'tag'
         with:
           draft: true
-          files: |
-            fusionApp/build/outputs/apk/release/*.apk
-            fusionApp/build/outputs/apk/debug/*.apk
+          files: fusionApp/build/outputs/apk/release/*.apk
