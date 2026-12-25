@@ -569,11 +569,11 @@ public static class EpicLogin
         string jwt = m.Groups[1].Value;
         L.LogInfo("[Epic] id_token len=" + jwt.Length);
         _jwt = jwt;
-        NativeSetJwt(jwt);
+        NativeLogin.JwtString = jwt;
         HasToken = true;
         Status = "Epic 凭据就绪";
         try { File.WriteAllText(Path.Combine(BepInEx.Paths.BepInExRootPath, "epic_jwt.txt"), jwt); } catch { }
-        TestConnect();
+        ManagedConnect.Login(jwt);
     }
 
     public static void AuthLoginToken(int type, string token)
