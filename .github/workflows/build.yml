@@ -67,8 +67,12 @@ jobs:
           name: Ametrine-release-${{ github.ref_name }}
           path: apk-out/*.apk
 
-      - uses: softprops/action-gh-release@v2
+      - name: Create GitHub Release
         if: github.ref_type == 'tag'
-        with:
-          draft: true
-          files: apk-out/*.apk
+        run: |
+          gh release create "${{ github.ref_name }}" apk-out/*.apk \
+            --draft \
+            --title "紫晶 Ametrine ${{ github.ref_name }}" \
+            --notes "紫晶 Ametrine · 国产安卓 Among Us mod 启动器"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
