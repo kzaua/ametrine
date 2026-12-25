@@ -4,3 +4,6 @@
 .cxx/
 build/
 local.properties
+# dotnet 编译产物
+**/bin/
+**/obj/
