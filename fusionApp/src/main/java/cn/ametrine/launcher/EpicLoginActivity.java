@@ -52,7 +52,12 @@ public class EpicLoginActivity extends AppCompatActivity {
     }
 
     private boolean handleCallback(String url) {
-        if (handled || url == null || !url.startsWith(EpicAuth.REDIRECT)) {
+        if (handled || url == null) {
+            return false;
+        }
+        // Epic 服务器会把 redirect_uri 小写化，这里必须忽略大小写匹配
+        String lower = url.toLowerCase();
+        if (!lower.startsWith("eos.") || !lower.contains("://epic/auth")) {
             return false;
         }
         handled = true;
