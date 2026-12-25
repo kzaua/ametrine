@@ -1,15 +1,15 @@
 {
   "mods": [
     {
-      "id": "example-mod",
-      "name": "示例模组",
-      "author": "星澜团队",
-      "description": "用于验证「下载 → 解压 → BepInEx 加载」整条链路的最小插件示例（占位，下载地址待接入真实模组）。",
-      "version": "1.0.0",
-      "downloadUrl": "https://example.com/mods/example-mod.zip",
+      "id": "epic-login",
+      "name": "Epic 账号登录",
+      "author": "星澜团队（fork EpicUs）",
+      "description": "用 Epic 账号登录，去掉 Google Play 依赖，解决国内无法登录的问题。源码见 mods/epic-login。",
+      "version": "1.1.0",
+      "downloadUrl": "https://github.com/xiao1411533975-lab/StarRipple-Launcher/releases/download/mods/epic-login.zip",
       "fileSize": 0,
       "targetPackage": "com.innersloth.spacemafia",
-      "category": "示例"
+      "category": "账号登录"
     }
   ]
 }

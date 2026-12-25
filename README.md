@@ -53,7 +53,18 @@ fusionApp/
   src/main/assets/                         .NET 运行时 / BepInEx / il2cpp2mono 压缩包
   src/main/jniLibs/                        arm64-v8a 原生库
   src/main/res/                            UI 资源（中文 strings 已内置）
+mods/
+  epic-login/                              Epic 账号登录 mod（fork EpicUs，MIT，去掉 Google 登录依赖）
 ```
+
+## 云端自动构建（GitHub Actions）
+
+仓库已配置 `.github/workflows/build.yml`：
+
+- **push 到 `main`** → 自动构建 Debug APK，产物可在仓库 **Actions** 页面下载；
+- **打 tag（如 `v1.0.0`）** → 自动构建签名 Release APK，并创建 GitHub Release 草稿。
+
+Release 签名需在仓库 `Settings → Secrets and variables → Actions` 配置四个密钥：`KEYSTORE_BASE64`（keystore.jks 的 base64）、`KEYSTORE_PASSWORD`、`KEY_ALIAS`、`KEY_PASSWORD`。不配置也不影响 Debug 构建。
 
 ## 上游与致谢
 
