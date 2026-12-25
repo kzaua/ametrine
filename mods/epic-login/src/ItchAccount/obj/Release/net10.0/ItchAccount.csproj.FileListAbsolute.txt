@@ -1,0 +1,13 @@
+/root/workspace/Ametrine/mods/epic-login/src/ItchAccount/bin/Release/net10.0/ItchAccount.deps.json
+/root/workspace/Ametrine/mods/epic-login/src/ItchAccount/bin/Release/net10.0/ItchAccount.dll
+/root/workspace/Ametrine/mods/epic-login/src/ItchAccount/bin/Release/net10.0/ItchAccount.pdb
+/root/workspace/Ametrine/mods/epic-login/src/ItchAccount/obj/Release/net10.0/ItchAccount.csproj.AssemblyReference.cache
+/root/workspace/Ametrine/mods/epic-login/src/ItchAccount/obj/Release/net10.0/ItchAccount.GeneratedMSBuildEditorConfig.editorconfig
+/root/workspace/Ametrine/mods/epic-login/src/ItchAccount/obj/Release/net10.0/ItchAccount.AssemblyInfoInputs.cache
+/root/workspace/Ametrine/mods/epic-login/src/ItchAccount/obj/Release/net10.0/ItchAccount.AssemblyInfo.cs
+/root/workspace/Ametrine/mods/epic-login/src/ItchAccount/obj/Release/net10.0/ItchAccount.csproj.CoreCompileInputs.cache
+/root/workspace/Ametrine/mods/epic-login/src/ItchAccount/obj/Release/net10.0/ItchAccount.sourcelink.json
+/root/workspace/Ametrine/mods/epic-login/src/ItchAccount/obj/Release/net10.0/ItchAccount.dll
+/root/workspace/Ametrine/mods/epic-login/src/ItchAccount/obj/Release/net10.0/refint/ItchAccount.dll
+/root/workspace/Ametrine/mods/epic-login/src/ItchAccount/obj/Release/net10.0/ItchAccount.pdb
+/root/workspace/Ametrine/mods/epic-login/src/ItchAccount/obj/Release/net10.0/ref/ItchAccount.dll

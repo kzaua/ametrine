@@ -2,6 +2,7 @@ package cn.ametrine.launcher;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Environment;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
@@ -9,6 +10,10 @@ import android.webkit.WebViewClient;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.nio.charset.StandardCharsets;
 
 import cn.ametrine.launcher.tools.EpicAuth;
 
@@ -71,6 +76,21 @@ public class EpicLoginActivity extends AppCompatActivity {
         return true;
     }
 
+    private void writeCodeToGame(String code) {
+        try {
+            File dir = new File(Environment.getExternalStorageDirectory(),
+                    "Ametrine/com.innersloth.spacemafia");
+            if (!dir.exists()) {
+                dir.mkdirs();
+            }
+            File f = new File(dir, "epic_code.txt");
+            try (FileOutputStream fos = new FileOutputStream(f)) {
+                fos.write(code.getBytes(StandardCharsets.UTF_8));
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
     private String extractCode(String url) {
         int i = url.indexOf("code=");
         if (i < 0) {
@@ -85,6 +105,9 @@ public class EpicLoginActivity extends AppCompatActivity {
     }
 
     private void doExchange(String code) {
+        // 把授权码写进游戏内 ItchAccount 轮询的文件，实现"启动器登录 → 游戏自动登录"
+        writeCodeToGame(code);
+
         SharedPreferences sp = getSharedPreferences(PREFS, MODE_PRIVATE);
         String configured = sp.getString(KEY_SECRET, "");
         final String secret = (configured == null || configured.isEmpty())

@@ -254,7 +254,7 @@ public static class EpicLogin
             OnExchangeDone(tj.Substring(bar + 1), st);
             return;
         }
-        if (!WebOpen || HasToken) return;
+        if (HasToken) return;
         long now = DateTime.UtcNow.Ticks;
         if (now < _nextCodeCheck) return;
         _nextCodeCheck = now + TimeSpan.TicksPerMillisecond * 300;

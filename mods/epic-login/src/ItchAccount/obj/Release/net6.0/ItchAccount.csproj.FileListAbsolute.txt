@@ -1,0 +1,6 @@
+/root/workspace/Ametrine/mods/epic-login/src/ItchAccount/obj/Release/net6.0/ItchAccount.csproj.AssemblyReference.cache
+/root/workspace/Ametrine/mods/epic-login/src/ItchAccount/obj/Release/net6.0/ItchAccount.GeneratedMSBuildEditorConfig.editorconfig
+/root/workspace/Ametrine/mods/epic-login/src/ItchAccount/obj/Release/net6.0/ItchAccount.AssemblyInfoInputs.cache
+/root/workspace/Ametrine/mods/epic-login/src/ItchAccount/obj/Release/net6.0/ItchAccount.AssemblyInfo.cs
+/root/workspace/Ametrine/mods/epic-login/src/ItchAccount/obj/Release/net6.0/ItchAccount.csproj.CoreCompileInputs.cache
+/root/workspace/Ametrine/mods/epic-login/src/ItchAccount/obj/Release/net6.0/ItchAccount.sourcelink.json

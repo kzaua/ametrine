@@ -44,12 +44,11 @@ public final class EpicAuth {
     }
 
     public static String buildAuthUrl(String verifier) {
+        // 无 PKCE 模式：与游戏内 ItchAccount 的空 verifier 换票对得上
         return "https://epicgames.com/id/authorize?client_id=" + CLIENT_ID
                 + "&response_type=code&scope=basic_profile%20offline_access%20openid"
                 + "&redirect_uri=" + enc(REDIRECT)
-                + "&display=popup&prompt=login"
-                + "&code_challenge=" + challenge(verifier)
-                + "&code_challenge_method=S256";
+                + "&display=popup&prompt=login";
     }
 
     private static String enc(String s) {
@@ -65,8 +64,7 @@ public final class EpicAuth {
         String body = "grant_type=authorization_code"
                 + "&code=" + enc(code)
                 + "&redirect_uri=" + enc(REDIRECT)
-                + "&client_id=" + enc(CLIENT_ID)
-                + "&code_verifier=" + enc(verifier);
+                + "&client_id=" + enc(CLIENT_ID);
         HttpURLConnection conn = (HttpURLConnection) new URL(TOKEN_URL).openConnection();
         conn.setRequestMethod("POST");
         conn.setDoOutput(true);
