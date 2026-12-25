@@ -1,0 +1,15 @@
+{
+  "mods": [
+    {
+      "id": "example-mod",
+      "name": "示例模组",
+      "author": "星澜团队",
+      "description": "用于验证「下载 → 解压 → BepInEx 加载」整条链路的最小插件示例（占位，下载地址待接入真实模组）。",
+      "version": "1.0.0",
+      "downloadUrl": "https://example.com/mods/example-mod.zip",
+      "fileSize": 0,
+      "targetPackage": "com.innersloth.spacemafia",
+      "category": "示例"
+    }
+  ]
+}
