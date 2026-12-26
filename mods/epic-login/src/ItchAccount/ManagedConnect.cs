@@ -1,10 +1,12 @@
 using System;
+using System.Runtime.InteropServices;
 using Epic.OnlineServices;
 using Epic.OnlineServices.Connect;
 
 namespace ItchAccount;
 
-/// 托管侧 EOS Connect 登录：替代旧版 neonau_* native 接口（新版游戏已移除）。
+/// 托管侧 EOS Connect 登录：替代旧版 neonau_* native 接口（新版游戏已剥离符号）。
+/// 直接调 Bindings 原生 EOS_Connect_Login，手填 CredentialsInternal/LoginOptionsInternal 内存。
 public static class ManagedConnect
 {
     private static bool _pending;
@@ -24,18 +26,30 @@ public static class ManagedConnect
             var connect = platform.GetConnectInterface();
             if (connect == null) { ScheduleRetry(idToken, "no connect"); return; }
 
-            var creds = new Credentials();
-            creds.Token = idToken;
-            creds.Type = ExternalCredentialType.EpicIdToken;
+            var handle = Il2CppInterop.Runtime.IL2CPP.Il2CppObjectBaseToPtr(connect);
+            if (handle == IntPtr.Zero) { ScheduleRetry(idToken, "no handle"); return; }
 
-            var options = new LoginOptions();
-            options.Credentials = new Il2CppSystem.Nullable<Credentials>(creds);
+            var tokenPtr = Marshal.StringToHGlobalAnsi(idToken);
+            try
+            {
+                // CredentialsInternal: ApiVersion(4) + pad(4) + Token(8) + Type(4) + pad = 24
+                var credsMem = Marshal.AllocHGlobal(24);
+                Marshal.WriteInt32(credsMem, 1);                       // m_ApiVersion
+                Marshal.WriteIntPtr(credsMem + 8, tokenPtr);           // m_Token
+                Marshal.WriteInt32(credsMem + 16, (int)ExternalCredentialType.EpicIdToken); // m_Type
 
-            _pending = false;
-            _waiting = true;
-            _loginStart = DateTime.UtcNow.Ticks;
-            Plugin.L.LogInfo("[MC] Login EpicIdToken len=" + idToken.Length);
-            connect.Login(ref options, null, null);
+                var opts = new LoginOptionsInternal();
+                opts.m_ApiVersion = 1;
+                opts.m_Credentials = credsMem;
+                opts.m_UserLoginInfo = IntPtr.Zero;
+
+                _pending = false;
+                _waiting = true;
+                _loginStart = DateTime.UtcNow.Ticks;
+                Plugin.L.LogInfo("[MC] Login EpicIdToken len=" + idToken.Length);
+                Bindings.EOS_Connect_Login(handle, ref opts, IntPtr.Zero, default(OnLoginCallbackInternal));
+            }
+            finally { Marshal.FreeHGlobal(tokenPtr); }
         }
         catch (Exception e)
         {

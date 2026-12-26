@@ -256,7 +256,7 @@ public static class EpicLogin
             OnExchangeDone(tj.Substring(bar + 1), st);
             return;
         }
-        if (HasToken) return;
+        if (HasToken && NativeLogin.ConnectOk) return;
         // 优先读启动器写好的 token 文件（绕过 code 换票，避免被 DeleteTokenFile 删除）
         string preTok = ReadTokenFile();
         if (!string.IsNullOrEmpty(preTok))
@@ -267,6 +267,7 @@ public static class EpicLogin
                 int pst = 0;
                 int.TryParse(preTok.Substring(0, pbar), out pst);
                 L.LogInfo("[Epic] 读取启动器写入的 token 文件");
+                DeleteTokenFile();
                 OnExchangeDone(preTok.Substring(pbar + 1), pst);
                 return;
             }

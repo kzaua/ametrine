@@ -35,8 +35,13 @@ public class Plugin : BasePlugin
         try { ItchOAuth.EnsureServer(OAuthPort?.Value ?? 39123); } catch { }
 
         EosLog.Init();
-        try { EpicLogin.LoadJwtFromFile(); EpicLogin.PushJwtToNative();
-            EpicLogin.DumpResults(); } catch { }
+        try
+        {
+            EpicLogin.LoadJwtFromFile();
+            if (EpicLogin.HasToken) { ManagedConnect.Login(NativeLogin.JwtString); }
+            EpicLogin.DumpResults();
+        }
+        catch { }
 
         AddComponent<OAuthPump>();
         AddComponent<MenuWatcher>();
